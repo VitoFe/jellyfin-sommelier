@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Sommelier</title>
+</head>
+<body>
+    <div id="MlRecommendationsConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <h2>Sommelier</h2>
+                <div class="fieldDescription">
+                    Recommendations learned from your library's metadata and what your household watches. They power
+                    "More Like This", the "Because you watched" rows of the Movies → Suggestions tab, and the For You API.
+                </div>
+
+                <div class="verticalSection">
+                    <h3 class="sectionTitle">Model status</h3>
+                    <div id="MlStatus" class="fieldDescription">Loading…</div>
+                    <div class="fieldDescription">
+                        Retrain any time from Dashboard → Scheduled Tasks → "Train recommendation model". Saving this page retrains too.
+                    </div>
+                </div>
+
+                <form id="MlRecommendationsConfigForm">
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Feature weights</h3>
+                        <div class="fieldDescription">
+                            How much each kind of metadata counts when comparing two titles. Values are relative shares of the score; 0 turns a feature off.
+                        </div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="GenreWeight" label="Genres" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="TagWeight" label="Tags" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="KeywordWeight" label="Plot keywords" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="ActorWeight" label="Actors" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="DirectorWeight" label="Directors" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="WriterWeight" label="Writers" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="StudioWeight" label="Studios" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="EraWeight" label="Decade" /></div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="RatingWeight" label="Official rating" /></div>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Model</h3>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="1" min="0" id="MaxActorsPerItem" label="Top-billed actors per title" />
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="1" min="1" id="MinDocumentFrequency" label="Minimum titles per feature" />
+                            <div class="fieldDescription">Features shared by fewer titles than this are dropped as noise.</div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Personalisation</h3>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="0.05" min="0" max="1" id="PersonalizationWeight" label="Lean towards the viewer's taste (0-1)" />
+                            <div class="fieldDescription">0 = "More Like This" is pure title similarity; 1 = it ignores the title and follows the viewer's history.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="1" min="1" id="HistoryHalfLife" label="Movie history half-life (movies)" />
+                            <div class="fieldDescription">A watched movie counts half as much after this many newer ones.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="1" min="1" id="SeriesHistoryHalfLife" label="Series history half-life (series)" />
+                            <div class="fieldDescription">The same for series, which people follow for months.</div>
+                        </div>
+                        <div class="inputContainer"><input is="emby-input" type="number" step="0.1" min="0" id="FavoriteBoost" label="Favourite boost" /></div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="0.05" min="0" max="1" id="CrossKindWeight" label="Series history weight for movies (and vice versa)" />
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="0.01" min="0" id="QualityWeight" label="Community rating influence" />
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="0.5" min="0" id="NewArrivalBoost" label="New arrival boost" />
+                            <div class="fieldDescription">How much titles just added to the library rise, if they fit the viewer's taste or the title they are similar to: up to (1 + this) times the score for a title added on its own. Titles added together (a whole saga in one go) share the boost. 0 turns it off.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="1" min="1" id="NewArrivalDays" label="New arrival boost fades over (days)" />
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="0.05" min="0" id="HouseholdWeight" label="Household signal (For You)" />
+                            <div class="fieldDescription">Bonus for titles other users of this server watched in the last 60 days. 0 turns it off.</div>
+                        </div>
+                        <div class="inputContainer">
+                            <input is="emby-input" type="number" step="0.05" min="0" id="CollectionWeight" label="Collection signal (For You)" />
+                            <div class="fieldDescription">Bonus for titles in the same collection as one the viewer watched recently, such as the next film of a saga. 0 turns it off.</div>
+                        </div>
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label class="emby-checkbox-label">
+                                <input is="emby-checkbox" type="checkbox" id="ExcludePlayed" />
+                                <span>Hide titles the viewer already watched (or started, for series) or marked as favourite</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            (function () {
+                var pluginId = 'a962d28d-a603-415c-b277-95eedd24f32a';
+                var numberFields = [
+                    'GenreWeight', 'TagWeight', 'KeywordWeight', 'ActorWeight', 'DirectorWeight', 'WriterWeight',
+                    'StudioWeight', 'EraWeight', 'RatingWeight', 'MaxActorsPerItem', 'MinDocumentFrequency',
+                    'PersonalizationWeight', 'HistoryHalfLife', 'SeriesHistoryHalfLife', 'FavoriteBoost', 'CrossKindWeight', 'QualityWeight',
+                    'NewArrivalBoost', 'NewArrivalDays', 'HouseholdWeight', 'CollectionWeight'
+                ];
+                var intFields = ['MaxActorsPerItem', 'MinDocumentFrequency'];
+                var page = document.querySelector('#MlRecommendationsConfigPage');
+
+                function renderStatus(status) {
+                    var el = page.querySelector('#MlStatus');
+                    if (!status.IsTrained) {
+                        el.textContent = status.IsTraining ? 'Training…' : 'Not trained yet.' + (status.LastError ? ' Last error: ' + status.LastError : '');
+                        return;
+                    }
+
+                    var kinds = Object.keys(status.ItemsByKind).map(function (k) { return status.ItemsByKind[k] + ' ' + k; }).join(', ');
+                    el.textContent = 'Trained ' + new Date(status.TrainedAtUtc).toLocaleString()
+                        + ' on ' + (kinds || '0 items') + ' (' + status.ItemsInCollections + ' in collections), ' + status.FeatureCount + ' features'
+                        + (status.LastTrainingSeconds != null ? ', in ' + status.LastTrainingSeconds.toFixed(1) + ' s' : '')
+                        + (status.IsTraining ? '. Retraining now…' : '.')
+                        + (status.LastError ? ' Last error: ' + status.LastError : '');
+                }
+
+                function loadStatus() {
+                    ApiClient.getJSON(ApiClient.getUrl('MlRecommendations/Status'))
+                        .then(renderStatus)
+                        .catch(function () { page.querySelector('#MlStatus').textContent = 'Status unavailable.'; });
+                }
+
+                page.addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    loadStatus();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        numberFields.forEach(function (id) { page.querySelector('#' + id).value = config[id]; });
+                        page.querySelector('#ExcludePlayed').checked = config.ExcludePlayed;
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+                page.querySelector('#MlRecommendationsConfigForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                        numberFields.forEach(function (id) {
+                            var raw = page.querySelector('#' + id).value;
+                            var value = intFields.indexOf(id) >= 0 ? parseInt(raw, 10) : parseFloat(raw);
+                            if (!isNaN(value)) {
+                                config[id] = value;
+                            }
+                        });
+                        config.ExcludePlayed = page.querySelector('#ExcludePlayed').checked;
+                        ApiClient.updatePluginConfiguration(pluginId, config).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                            setTimeout(loadStatus, 1000);
+                        });
+                    });
+                    return false;
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>

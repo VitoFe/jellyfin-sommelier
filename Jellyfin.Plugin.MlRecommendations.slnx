@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Jellyfin.Plugin.MlRecommendations/Jellyfin.Plugin.MlRecommendations.csproj" />
+  <Project Path="Jellyfin.Plugin.MlRecommendations.Tests/Jellyfin.Plugin.MlRecommendations.Tests.csproj" />
+</Solution>

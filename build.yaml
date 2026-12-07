@@ -1,0 +1,22 @@
+name: "Sommelier"
+guid: "a962d28d-a603-415c-b277-95eedd24f32a"
+version: "0.5.0.0"
+targetAbi: "12.4.0.0"
+framework: "net10.0"
+overview: "Personal recommendations from your library's metadata and your household's viewing"
+description: >
+  Learns what makes titles alike from their metadata (genres, tags, studios, cast and crew, plot
+  keywords, era, rating) and what each user likes from their watch history and favourites. It powers
+  "More Like This", the "Because you watched" rows of the Movies Suggestions tab and a personalised
+  "For You" API. New arrivals that fit a viewer's taste rank higher, and so do the rest of a saga
+  they started and what the household watched lately. Everything runs on your server.
+category: "General"
+owner: "VitoFe"
+artifacts:
+- "Jellyfin.Plugin.MlRecommendations.dll"
+changelog: >
+  Renamed to Sommelier, with its own logo and a sidebar entry under Plugins. For You and the
+  similar-title rows now lift new arrivals that fit (titles added in one go, such as a whole saga,
+  share the lift). For You adds the rest of a collection the viewer is in the middle of (the next
+  film of a saga) and what the household watched lately, and the taste profile follows the last
+  few movies more closely.
