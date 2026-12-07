@@ -209,16 +209,6 @@ with the plugin (53.7% against 51.2%, a difference of two targets). In the hold-
 finds 61% of the hidden titles and 0.3.0.0 and 0.4.0.0 find 37%: people mark whole sagas at once,
 and the collection bonus finds the missing film.
 
-Tried and not shipped (details in [docs/DESIGN.md](docs/DESIGN.md#what-did-not-work)): production
-country as a feature, titles abandoned half-way as negative feedback, a diversity re-rank, a stronger
-household bonus, latent semantic analysis, co-watching, item-kNN and best-single-match taste, plays
-decaying by date, weights fitted by search, and a blend of all the signals fitted by logistic
-regression. The last two overfit or optimise the wrong objective, and score worse on the newer half of
-the history than the hand-set weights. Three later experiments did not beat the plugin either:
-overview embeddings from two multilingual sentence models (`tools/embed_overviews.py`), collaborative
-vectors borrowed from MovieLens 32M (`tools/movielens_vectors.py`), and Claude re-ranking the top 100
-(17 hits against the plugin's 15 on 38 cases).
-
 ## Status
 
 Preview. It compiles against 12.4.0 with the template's analyzers treating warnings as errors, the
